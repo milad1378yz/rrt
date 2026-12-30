@@ -1,0 +1,38 @@
+cff-version: 1.2.0
+message: If you use RRT, please cite the paper below.
+title: Rubric Response Theory (RRT)
+type: software
+authors:
+- given-names: Milad
+  family-names: Yazdani
+repository-code: https://github.com/milad1378yz/rrt
+url: https://milad1378yz.github.io/rrt/
+keywords:
+- rubric rewards
+- item response theory
+- reinforcement learning
+- large language models
+- GRPO
+preferred-citation:
+  type: conference-paper
+  title: Rubric Rewards from Item Response Theory
+  authors:
+  - given-names: Milad
+    family-names: Yazdani
+  - given-names: Yaser
+    family-names: Souri
+  - given-names: Xiren
+    family-names: Zhou
+  - given-names: Pranit
+    family-names: Chawla
+  - given-names: Dena
+    family-names: Shahriari
+  - given-names: Subhojit
+    family-names: Som
+  - given-names: Xia
+    family-names: Song
+  conference:
+    name: International Conference on Learning Representations
+  collection-title: International Conference on Learning Representations
+  year: 2027
+  url: https://arxiv.org/abs/2609.35646

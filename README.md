@@ -1,29 +1,40 @@
 # Rubric Rewards from Item Response Theory
 
-**Accepted at ICLR 2027.**
+**ICLR 2027** · [Project page](https://milad1378yz.github.io/rrt/) · [Paper](https://arxiv.org/abs/2609.35646) · [Video](https://www.youtube.com/watch?v=EjtWicbvJr0) · [Microsoft Research](https://www.microsoft.com/en-us/research/publication/rubric-rewards-from-item-response-theory/) · [BibTeX](#citation)
 
-[![arXiv](https://img.shields.io/badge/arXiv-2609.35646-B31B1B?logo=arxiv&logoColor=white)](https://arxiv.org/abs/2609.35646) [![YouTube](https://img.shields.io/badge/YouTube-Video-FF0000?logo=youtube&logoColor=white)](https://www.youtube.com/watch?v=EjtWicbvJr0) ![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white) ![PyTorch 2.1+](https://img.shields.io/badge/PyTorch-2.1%2B-EE4C2C?logo=pytorch&logoColor=white) ![Microsoft icon](https://upload.wikimedia.org/wikipedia/commons/thumb/2/25/Microsoft_icon.svg/20px-Microsoft_icon.svg.png)
+Milad Yazdani, Yaser Souri, Xiren Zhou, Pranit Chawla, Dena Shahriari, Subhojit Som, Xia Song
 
-**Explore:** [🎬 RRT in action](#rrt-in-action) · [⚙️ Installation](#installation) · [🧪 Experiments](#experiments) · [🎯 Policy training](#policy-training) · [📊 Evaluation](#evaluation)
+**Rubric Response Theory (RRT)** turns pass/fail rubric verdicts into rewards for LLM reinforcement learning. Two responses can earn the same points while passing different criteria. RRT estimates response quality from that pattern and uses Fisher information to choose which criteria to judge next.
 
-Reference implementation of **Rubric Response Theory (RRT)**. This repository provides dataset preparation, rollout judging, Response Parameter Network (RPN) fitting, rewards with frozen or online RPN updates, adaptive criterion selection, and held-out evaluation.
+[Installation](#installation) · [Experiments](#experiments) · [GRPO with veRL](#minimal-grpo-with-verl) · [Adaptive selection](#adaptive-criterion-selection) · [Evaluation](#evaluation)
 
-## Overview
+## Results
 
-Summing the points of satisfied criteria gives distinct verdict patterns the same reward and ignores how well each criterion separates the current rollouts. RRT instead fits a two-parameter item response model: the reward is the posterior mode of rollout quality given the verdicts, the RPN predicts each criterion's difficulty and discrimination from the prompt and criterion text, and online EM keeps the RPN calibrated as the policy changes. Adaptive Fisher selection judges only the most informative criteria to reduce judge requests.
+With **half the criterion budget**, adaptive RRT scored within 0.1 percentage points of fully judged vanilla GRPO. On Medical and Science it used **49% fewer judge requests** than RRT with the same frozen network and full judging.
 
-> [!NOTE]
-> Integrate [`RRTReward`](reward.py) into your existing GRPO or PPO training loop.
+| GRPO reward | Criteria judged | Macro criterion score |
+| :--- | ---: | ---: |
+| Vanilla rubric points | 100% | 73.4 |
+| RRT with adaptive Fisher selection, frozen RPN | 50% | 73.4 |
+| RRT with full judging, frozen RPN | 100% | 74.6 |
+| RRT with full judging, online RPN | 100% | **75.1** |
+
+The scores average criterion satisfaction across Medical, Science, Rubrics as Rewards Science, and RubricBench with Qwen3.5-4B. Full judging with online updates gained **1.7 points** over vanilla GRPO. See [Tables 2, 4 and 29](https://arxiv.org/html/2609.35646v1).
 
 ## RRT in action
 
-Watch the video for a visual walkthrough of the method and results.
+[Try the interactive example](https://milad1378yz.github.io/rrt/#method) or [watch the video](https://www.youtube.com/watch?v=EjtWicbvJr0).
 
-[![Watch the RRT video on YouTube](https://img.youtube.com/vi/EjtWicbvJr0/maxresdefault.jpg)](https://www.youtube.com/watch?v=EjtWicbvJr0)
+The Response Parameter Network (RPN) predicts each criterion’s difficulty and discrimination from the prompt and criterion text. RRT infers the most likely quality given the verdicts and a Gaussian prior. Online EM updates the RPN as the policy changes.
 
-RRT uses learned criterion difficulty and discrimination to turn each response's verdict pattern into a quality estimate. In this example, responses with the same rubric point total receive different rewards.
+Use [`RRTReward`](reward.py) in a [GRPO or PPO training loop](#policy-training). For fewer LLM judge calls, use [adaptive criterion selection](#adaptive-criterion-selection) with a frozen RPN.
+
+<details>
+<summary>How equal point totals lead to different rewards</summary>
 
 ![RRT assigns different quality rewards to responses with equal rubric point totals, using the difficulty and discrimination of the criteria they pass.](assets/GMatrixReward.gif)
+
+</details>
 
 <details>
 <summary>From verdicts to a reward: quality inference</summary>
@@ -36,7 +47,11 @@ The E step combines the criterion verdicts with a Gaussian quality prior and fin
 
 ## Installation
 
+Use Python 3.10+ and PyTorch 2.1+.
+
 ```bash
+git clone https://github.com/milad1378yz/rrt.git
+cd rrt
 conda create --name rrt python=3.10 -y
 conda activate rrt
 python -m pip install -e ".[pipeline]"
@@ -247,11 +262,16 @@ Use `python evaluate.py --help` for evaluation options.
 
 ## Citation
 
+[Download BibTeX](https://milad1378yz.github.io/rrt/rrt.bib) · [Citation metadata](CITATION.cff) · [2026 preprint](https://doi.org/10.48550/arXiv.2609.35646)
+
 ```bibtex
-@article{yazdani2026rubric,
-  title={Rubric Rewards from Item Response Theory},
-  author={Yazdani, Milad and Souri, Yaser and Zhou, Xiren and Chawla, Pranit and Shahriari, Dena and Som, Subhojit and Song, Xia},
-  journal={arXiv preprint arXiv:2609.35646},
-  year={2026}
+@inproceedings{yazdani2027rubric,
+  title     = {Rubric Rewards from Item Response Theory},
+  author    = {Yazdani, Milad and Souri, Yaser and Zhou, Xiren and
+               Chawla, Pranit and Shahriari, Dena and Som, Subhojit and
+               Song, Xia},
+  booktitle = {International Conference on Learning Representations},
+  year      = {2027},
+  url       = {https://arxiv.org/abs/2609.35646}
 }
 ```

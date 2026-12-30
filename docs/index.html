@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Rubric Rewards from Item Response Theory · RRT · ICLR 2027</title>
+  <meta name="description" content="Rubric Response Theory (RRT) scores LLM responses from rubric verdicts and uses adaptive criterion selection to reduce judge calls during GRPO training.">
+  <link rel="canonical" href="https://milad1378yz.github.io/rrt/">
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Rubric Rewards from Item Response Theory">
+  <meta property="og:url" content="https://milad1378yz.github.io/rrt/">
+  <meta property="og:description" content="Rubric Response Theory (RRT) scores LLM responses from rubric verdicts and uses adaptive criterion selection to reduce judge calls during GRPO training.">
+  <meta property="og:image" content="https://milad1378yz.github.io/rrt/preview.png">
+  <meta property="og:image:alt" content="Rubric Response Theory, ICLR 2027. Two responses earn equal points and receive different RRT rewards.">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="citation_title" content="Rubric Rewards from Item Response Theory">
+  <meta name="citation_author" content="Milad Yazdani">
+  <meta name="citation_author" content="Yaser Souri">
+  <meta name="citation_author" content="Xiren Zhou">
+  <meta name="citation_author" content="Pranit Chawla">
+  <meta name="citation_author" content="Dena Shahriari">
+  <meta name="citation_author" content="Subhojit Som">
+  <meta name="citation_author" content="Xia Song">
+  <meta name="citation_conference_title" content="International Conference on Learning Representations">
+  <meta name="citation_publication_date" content="2027">
+  <meta name="citation_arxiv_id" content="2609.35646">
+  <meta name="citation_pdf_url" content="https://arxiv.org/pdf/2609.35646">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "name": "Rubric Rewards from Item Response Theory",
+  "headline": "Rubric Rewards from Item Response Theory",
+  "description": "Rubric Response Theory (RRT) scores LLM responses from rubric verdicts and uses adaptive criterion selection to reduce judge calls during GRPO training.",
+  "url": "https://milad1378yz.github.io/rrt/",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "Milad Yazdani"
+    },
+    {
+      "@type": "Person",
+      "name": "Yaser Souri"
+    },
+    {
+      "@type": "Person",
+      "name": "Xiren Zhou"
+    },
+    {
+      "@type": "Person",
+      "name": "Pranit Chawla"
+    },
+    {
+      "@type": "Person",
+      "name": "Dena Shahriari"
+    },
+    {
+      "@type": "Person",
+      "name": "Subhojit Som"
+    },
+    {
+      "@type": "Person",
+      "name": "Xia Song"
+    }
+  ],
+  "sameAs": [
+    "https://arxiv.org/abs/2609.35646",
+    "https://www.microsoft.com/en-us/research/publication/rubric-rewards-from-item-response-theory/"
+  ],
+  "about": [
+    "Item response theory",
+    "Rubric rewards",
+    "Reinforcement learning"
+  ],
+  "isPartOf": {
+    "@type": "CreativeWork",
+    "name": "ICLR 2027"
+  },
+  "subjectOf": [
+    {
+      "@type": "SoftwareSourceCode",
+      "name": "Rubric Response Theory (RRT)",
+      "codeRepository": "https://github.com/milad1378yz/rrt",
+      "programmingLanguage": "Python"
+    },
+    {
+      "@type": "VideoObject",
+      "name": "Rubric Rewards from Item Response Theory",
+      "url": "https://www.youtube.com/watch?v=EjtWicbvJr0",
+      "thumbnailUrl": "https://img.youtube.com/vi/EjtWicbvJr0/hqdefault.jpg",
+      "uploadDate": "2026-10-01",
+      "description": "A walkthrough of the RRT method and experiments."
+    }
+  ]
+}
+  </script>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="rrt.js"></script>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+    <symbol id="paper" viewBox="0 0 24 24"><path d="M6 2h8l5 5v15H5V2h1Zm8 0v6h5M9 12h6m-6 4h5"/></symbol>
+    <symbol id="code" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5m-4-13L10 20"/></symbol>
+    <symbol id="video" viewBox="0 0 24 24"><rect x="1.5" y="5" width="21" height="14" rx="4" fill="currentColor" stroke="none"/><path d="m10 9 5 3-5 3Z" stroke="white" fill="white" stroke-width="1"/></symbol>
+    <symbol id="quotes" viewBox="0 0 24 24"><path d="M9.5 5C5 6 3 10 3 14v4h7v-7H6c0-2 2-4 3.5-4.5Zm11 0C16 6 14 10 14 14v4h7v-7h-4c0-2 2-4 3.5-4.5Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
+    <symbol id="reset" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 4V3H3v12h1"/></symbol>
+  </svg>
+  <header class="wrap">
+    <a class="logo" href="./" aria-label="RRT home"><img src="mark.svg" width="39" height="26" alt="">RRT</a>
+    <nav aria-label="On this page">
+      <a href="#method">Method</a><a href="#results">Results</a><a href="#citation">Citation</a>
+    </nav>
+  </header>
+  <main>
+    <section class="hero wrap" aria-labelledby="title">
+      <p class="venue">ICLR 2027</p>
+      <h1 id="title">Rubric Rewards from <em>Item Response Theory</em></h1>
+      <div class="authors">
+        <p><span>Milad Yazdani<sup>1</sup></span> <span>Yaser Souri<sup>2</sup></span> <span>Xiren Zhou<sup>2</sup></span> <span>Pranit Chawla<sup>2</sup></span></p>
+        <p><span>Dena Shahriari<sup>3</sup></span> <span>Subhojit Som<sup>2</sup></span> <span>Xia Song<sup>2</sup></span></p>
+      </div>
+      <p class="affiliations"><span><sup>1</sup>UBC Electrical and Computer Engineering</span> <span><sup>2</sup>Microsoft</span> <span><sup>3</sup>UBC School of Biomedical Engineering</span></p>
+      <div class="actions">
+        <a class="primary" href="https://arxiv.org/abs/2609.35646"><svg aria-hidden="true"><use href="#paper"/></svg>Paper</a>
+        <a href="https://github.com/milad1378yz/rrt"><svg aria-hidden="true"><use href="#code"/></svg>Code</a>
+        <a href="https://www.youtube.com/watch?v=EjtWicbvJr0"><svg aria-hidden="true"><use href="#video"/></svg>Video</a>
+        <a href="#citation"><svg aria-hidden="true"><use href="#quotes"/></svg>Cite</a>
+      </div>
+    </section>
+
+    <section id="method" class="wrap" aria-label="Method">
+      <p class="lead"><strong>Rubric Response Theory (RRT)</strong> turns rubric verdicts into rewards for LLM reinforcement learning. It learns which criteria distinguish responses and selects the most informative ones to judge.</p>
+      <figure class="demo" hidden>
+        <div class="figure-head">
+          <h2>Which criteria did each response pass?</h2>
+          <button id="restore" type="button"><svg aria-hidden="true"><use href="#reset"/></svg>Reset</button>
+        </div>
+        <div class="experiment">
+          <div class="matrix">
+            <div class="scale"><span>Easier</span><i aria-hidden="true"></i><span>Harder</span></div>
+            <div class="gridhead grid" aria-hidden="true"><span></span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>Points</span><span>RRT</span></div>
+            <div class="grid row a" data-row="A" role="group" aria-label="Response A"><b>A</b></div>
+            <div class="grid row b" data-row="B" role="group" aria-label="Response B"><b>B</b></div>
+            <p class="hint">Select any verdict to change it.</p>
+          </div>
+          <div class="plot">
+            <svg id="posterior" viewBox="0 0 380 179" role="img" aria-labelledby="charttitle chartdesc">
+              <title id="charttitle">Relative posterior density for responses A and B</title>
+              <desc id="chartdesc">The peak of each curve gives the RRT reward.</desc>
+              <defs>
+                <linearGradient id="blue" x2="0" y2="1"><stop stop-color="#2862d4" stop-opacity="0.27"/><stop offset="1" stop-color="#2862d4" stop-opacity="0.025"/></linearGradient>
+                <linearGradient id="orange" x2="0" y2="1"><stop stop-color="#df6241" stop-opacity="0.27"/><stop offset="1" stop-color="#df6241" stop-opacity="0.025"/></linearGradient>
+              </defs>
+              <path class="rule" d="M10 33H370M10 68H370M10 103H370M70 20V138M130 20V138M190 20V138M250 20V138M310 20V138"/>
+              <path class="axis" d="M10 138H370"/>
+              <g class="ticks" text-anchor="middle"><text x="70" y="154">−2</text><text x="130" y="154">−1</text><text x="190" y="154">0</text><text x="250" y="154">1</text><text x="310" y="154">2</text><text x="190" y="175">Response quality</text></g>
+              <g class="trace a"><path fill="url(#blue)"/><path class="curve"/><line class="guide"/><circle r="4.8"/></g>
+              <g class="trace b"><path fill="url(#orange)"/><path class="curve"/><line class="guide"/><circle r="4.8"/></g>
+            </svg>
+          </div>
+        </div>
+        <figcaption><span id="outcome" aria-live="polite"></span> Each peak marks a reward in this illustrative example.</figcaption>
+      </figure>
+      <noscript><p><a href="https://github.com/milad1378yz/rrt#rrt-in-action">View the illustrated example on GitHub ↗</a></p></noscript>
+      <p class="explain">RRT uses criterion difficulty and discrimination to estimate a shared measure of response quality. <a href="https://arxiv.org/html/2609.35646v1#S3">Method in the paper <svg aria-hidden="true"><use href="#arrow"/></svg></a></p>
+    </section>
+
+    <section id="results" class="wrap section">
+      <div class="section-head"><h2>Results</h2><a href="https://arxiv.org/html/2609.35646v1#S4">Experiments <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+      <div class="findings">
+        <p><strong>49% fewer judge calls</strong>With a 50% criterion budget, adaptive Fisher selection reduced requests on Medical and Science relative to full RRT judging with a frozen network.</p>
+        <p><strong>+1.7 points</strong>With full judging and online calibration, RRT raised the macro criterion score from 73.4 (vanilla GRPO) to 75.1.</p>
+      </div>
+      <table>
+        <caption>Qwen3.5-4B · Macro criterion score across four datasets</caption>
+        <thead><tr><th scope="col">Training reward</th><th scope="col">Criteria judged</th><th scope="col">Score</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Vanilla GRPO</th><td>100%</td><td>73.4</td></tr>
+          <tr><th scope="row">RRT · adaptive, frozen network</th><td>50%</td><td>73.4</td></tr>
+          <tr><th scope="row">RRT · full, frozen network</th><td>100%</td><td>74.6</td></tr>
+          <tr><th scope="row">RRT · full, online updates</th><td>100%</td><td><strong>75.1</strong></td></tr>
+        </tbody>
+      </table>
+      <p class="note">With half the criteria, adaptive RRT came within 0.1 points of full-judging vanilla GRPO.</p>
+    </section>
+
+    <section id="citation" class="wrap section">
+      <div class="section-head">
+        <h2>Citation</h2>
+        <div class="tools">
+          <a href="rrt.bib" download>Download .bib</a>
+          <button type="button" id="copy-bib" hidden><svg aria-hidden="true"><use href="#copy"/></svg><span aria-live="polite">Copy BibTeX</span></button>
+        </div>
+      </div>
+      <pre><code id="bibtex">@inproceedings{yazdani2027rubric,
+  title     = {Rubric Rewards from Item Response Theory},
+  author    = {Yazdani, Milad and Souri, Yaser and Zhou, Xiren and
+               Chawla, Pranit and Shahriari, Dena and Som, Subhojit and
+               Song, Xia},
+  booktitle = {International Conference on Learning Representations},
+  year      = {2027},
+  url       = {https://arxiv.org/abs/2609.35646}
+}</code></pre>
+    </section>
+  </main>
+  <footer class="wrap"><span>Rubric Response Theory · ICLR 2027</span>
+    <a href="https://www.microsoft.com/en-us/research/publication/rubric-rewards-from-item-response-theory/">Microsoft Research <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+  </footer>
+</body>
+</html>
