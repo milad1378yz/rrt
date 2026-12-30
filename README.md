@@ -32,7 +32,7 @@ The scores average criterion satisfaction across Medical, Science, Rubrics as Re
 
 ## RRT in action
 
-[Try the interactive example](https://milad1378yz.github.io/rrt/#method) or [watch the video](https://www.youtube.com/watch?v=EjtWicbvJr0).
+[Try the interactive demo on Hugging Face](https://huggingface.co/spaces/Miladyz/rrt) or [watch the video tutorial](https://www.youtube.com/watch?v=EjtWicbvJr0).
 
 The Response Parameter Network (RPN) predicts each criterion's difficulty and discrimination from the prompt and criterion text. RRT infers the most likely quality given the verdicts and a Gaussian prior. Online EM updates the RPN as the policy changes.
 
