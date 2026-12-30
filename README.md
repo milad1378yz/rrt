@@ -1,6 +1,6 @@
 # Rubric Rewards from Item Response Theory
 
-**ICLR 2027** · [Project page](https://milad1378yz.github.io/rrt/) · [Paper](https://arxiv.org/abs/2609.35646) · [Video](https://www.youtube.com/watch?v=EjtWicbvJr0) · [Microsoft Research](https://www.microsoft.com/en-us/research/publication/rubric-rewards-from-item-response-theory/) · [BibTeX](#citation)
+**ICLR 2027** · [Project page](https://milad1378yz.github.io/rrt/) · [Paper on OpenReview](https://openreview.net/forum?id=cMlT1B1jE2) · [Video](https://www.youtube.com/watch?v=EjtWicbvJr0) · [Microsoft Research](https://www.microsoft.com/en-us/research/publication/rubric-rewards-from-item-response-theory/) · [BibTeX](#citation)
 
 Milad Yazdani, Yaser Souri, Xiren Zhou, Pranit Chawla, Dena Shahriari, Subhojit Som, Xia Song
 
@@ -19,7 +19,7 @@ With **half the criterion budget**, adaptive RRT scored within 0.1 percentage po
 | RRT with full judging, frozen RPN | 100% | 74.6 |
 | RRT with full judging, online RPN | 100% | **75.1** |
 
-The scores average criterion satisfaction across Medical, Science, Rubrics as Rewards Science, and RubricBench with Qwen3.5-4B. Full judging with online updates gained **1.7 points** over vanilla GRPO. See [Tables 2, 4 and 29](https://arxiv.org/html/2609.35646v1).
+The scores average criterion satisfaction across Medical, Science, Rubrics as Rewards Science, and RubricBench with Qwen3.5-4B. Full judging with online updates gained **1.7 points** over vanilla GRPO. See [Tables 2, 4 and 29](https://openreview.net/pdf?id=cMlT1B1jE2).
 
 ## RRT in action
 
@@ -272,6 +272,6 @@ Use `python evaluate.py --help` for evaluation options.
                Song, Xia},
   booktitle = {International Conference on Learning Representations},
   year      = {2027},
-  url       = {https://arxiv.org/abs/2609.35646}
+  url       = {https://openreview.net/forum?id=cMlT1B1jE2}
 }
 ```
