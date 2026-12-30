@@ -1,12 +1,21 @@
-# Rubric Rewards from Item Response Theory
+<h1 align="center">Rubric Rewards from Item Response Theory</h1>
 
-**ICLR 2027** · [Project page](https://milad1378yz.github.io/rrt/) · [Paper on OpenReview](https://openreview.net/forum?id=cMlT1B1jE2) · [Video](https://www.youtube.com/watch?v=EjtWicbvJr0) · [Microsoft Research](https://www.microsoft.com/en-us/research/publication/rubric-rewards-from-item-response-theory/) · [BibTeX](#citation)
+<p align="center">
+  Milad Yazdani, Yaser Souri, Xiren Zhou, Pranit Chawla,<br>
+  Dena Shahriari, Subhojit Som, Xia Song
+</p>
 
-Milad Yazdani, Yaser Souri, Xiren Zhou, Pranit Chawla, Dena Shahriari, Subhojit Som, Xia Song
+<p align="center">
+  <a href="https://openreview.net/forum?id=cMlT1B1jE2"><img src="assets/badges/paper.svg" alt="ICLR 2027 paper on OpenReview" height="34"></a>
+  <a href="https://milad1378yz.github.io/rrt/"><img src="assets/badges/project.svg" alt="RRT project page with interactive demo" height="34"></a>
+  <a href="https://www.youtube.com/watch?v=EjtWicbvJr0"><img src="assets/badges/video.svg" alt="Watch the RRT video on YouTube" height="34"></a>
+  <a href="https://www.microsoft.com/en-us/research/publication/rubric-rewards-from-item-response-theory/"><img src="assets/badges/microsoft.svg" alt="Microsoft Research publication" height="34"></a>
+  <a href="#citation"><img src="assets/badges/bibtex.svg" alt="Cite RRT with BibTeX" height="34"></a>
+</p>
 
 **Rubric Response Theory (RRT)** turns pass/fail rubric verdicts into rewards for LLM reinforcement learning. Two responses can earn the same points while passing different criteria. RRT estimates response quality from that pattern and uses Fisher information to choose which criteria to judge next.
 
-[Installation](#installation) · [Experiments](#experiments) · [GRPO with veRL](#minimal-grpo-with-verl) · [Adaptive selection](#adaptive-criterion-selection) · [Evaluation](#evaluation)
+[Installation](#installation) | [Experiments](#experiments) | [GRPO with veRL](#minimal-grpo-with-verl) | [Adaptive selection](#adaptive-criterion-selection) | [Evaluation](#evaluation)
 
 ## Results
 
@@ -25,7 +34,7 @@ The scores average criterion satisfaction across Medical, Science, Rubrics as Re
 
 [Try the interactive example](https://milad1378yz.github.io/rrt/#method) or [watch the video](https://www.youtube.com/watch?v=EjtWicbvJr0).
 
-The Response Parameter Network (RPN) predicts each criterion’s difficulty and discrimination from the prompt and criterion text. RRT infers the most likely quality given the verdicts and a Gaussian prior. Online EM updates the RPN as the policy changes.
+The Response Parameter Network (RPN) predicts each criterion's difficulty and discrimination from the prompt and criterion text. RRT infers the most likely quality given the verdicts and a Gaussian prior. Online EM updates the RPN as the policy changes.
 
 Use [`RRTReward`](reward.py) in a [GRPO or PPO training loop](#policy-training). For fewer LLM judge calls, use [adaptive criterion selection](#adaptive-criterion-selection) with a frozen RPN.
 
@@ -64,7 +73,7 @@ Set `JUDGE_MODEL` if you want to override the default judge model. A CUDA GPU is
 
 The commands below use RubricHub Science as the example.
 
-**Workflow:** 📚 Prepare data → 🧪 Judge rollouts → 🧠 Fit the RPN → 🎯 Train the policy → 📊 Evaluate
+[Prepare data](#dataset-preparation) | [Judge rollouts](#rollout-generation-and-judging) | [Fit the RPN](#rpn-fitting) | [Train the policy](#policy-training) | [Evaluate](#evaluation)
 
 ### Dataset preparation
 
@@ -262,7 +271,7 @@ Use `python evaluate.py --help` for evaluation options.
 
 ## Citation
 
-[Download BibTeX](https://milad1378yz.github.io/rrt/rrt.bib) · [Citation metadata](CITATION.cff) · [2026 preprint](https://doi.org/10.48550/arXiv.2609.35646)
+[BibTeX file](docs/rrt.bib) | [Citation metadata](CITATION.cff) | [2026 preprint](https://doi.org/10.48550/arXiv.2609.35646)
 
 ```bibtex
 @inproceedings{yazdani2027rubric,

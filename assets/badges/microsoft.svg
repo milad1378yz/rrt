@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="178" height="34" viewBox="0 0 178 34" role="img" aria-label="Microsoft Research publication">
+  <title>Microsoft Research publication</title>
+  <defs>
+    <linearGradient id="bg" x2="0" y2="1">
+      <stop stop-color="#263649"/>
+      <stop offset="1" stop-color="#192635"/>
+    </linearGradient>
+  </defs>
+  <rect x="1" y="1" width="176" height="32" rx="9" fill="url(#bg)"/>
+  <g transform="translate(13 8) scale(.75)"><path d="M2 2h9v9H2z" fill="#f35325"/><path d="M13 2h9v9h-9z" fill="#81bc06"/><path d="M2 13h9v9H2z" fill="#05a6f0"/><path d="M13 13h9v9h-9z" fill="#ffba08"/></g>
+  <text x="102" y="21.7" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="13.5" font-weight="bold" fill="#fff">Microsoft Research</text>
+</svg>

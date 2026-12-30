@@ -73,7 +73,7 @@ h1 em { display: block; color: var(--blue); font-weight: 400; }
 sup { font-size: .62em; color: var(--blue); margin-left: .12rem; line-height: 0; }
 .affiliations { font-size: .846rem; color: var(--muted); margin-top: .75rem; }
 .affiliations sup { margin: 0 .18rem 0 0; font-size: .74em; }
-.actions { gap: .62rem; justify-content: center; margin-top: 1.65rem; }
+.actions { gap: .62rem; justify-content: center; flex-wrap: wrap; margin-top: 1.65rem; }
 .actions a {
   justify-content: center;
   gap: .48rem;
@@ -159,6 +159,13 @@ th:first-child { text-align: left; }
 pre { white-space: pre-wrap; overflow-wrap: anywhere; background: #f1f4f9; border-radius: 12px; padding: 1.45rem 1.7rem; }
 code { font: .9rem/1.6 ui-monospace, SFMono-Regular, Consolas, monospace; }
 footer { border-top: 1px solid var(--line); margin-top: 3.5rem; padding-block: 1.3rem 2.4rem; gap: .7rem; flex-wrap: wrap; }
+@media (min-width: 881px) and (max-height: 800px) {
+  header { height: 60px; }
+  .hero { padding-block: 2rem 1.25rem; }
+  h1 { font-size: clamp(3rem, 5.7vw, 4rem); margin: .8rem auto 1rem; }
+  .actions { margin-top: 1.15rem; }
+  .lead { margin-bottom: 1.5rem; }
+}
 @media (max-width: 880px) {
   .demo { padding-inline: 1.35rem; }
   .matrix { --col: 4vw; --gap: .28rem; --tag: 1.15rem; }
@@ -186,16 +193,17 @@ footer { border-top: 1px solid var(--line); margin-top: 3.5rem; padding-block: 1
   .section { padding-top: 2.6rem; }
   .findings { grid-template-columns: 1fr; gap: 1rem; }
   .hint { text-align: center; margin-left: 0; }
-  pre { padding: 1rem; line-height: 1.3; }
+  pre { white-space: pre-line; padding: 1rem; line-height: 1.3; }
   code { font-size: .78rem; }
   th, td { padding: .6rem .4rem; font-size: .85rem; }
   .tools { gap: .62rem; font-size: .8rem; }
   h2 { font-size: 1.8rem; }
 }
 @media (max-width: 520px) {
-  .authors p { display: contents; }
-  .authors { display: flex; flex-wrap: wrap; justify-content: center; gap: .2rem 1rem; font-size: .91rem; }
-  .gridhead { font-size: .72rem; }
+  .authors { font-size: .91rem; }
+  .authors p:first-child { max-width: 17rem; margin-inline: auto; row-gap: .15rem; }
+  .authors p + p { column-gap: .7rem; }
+  .ticks { font-size: 14px; }
   .demo { padding: 1rem .92rem; }
   .figure-head h2 { font-size: 1.25rem; }
   .grid { font-size: .83rem; }
@@ -204,8 +212,10 @@ footer { border-top: 1px solid var(--line); margin-top: 3.5rem; padding-block: 1
   footer { justify-content: center; }
 }
 @media (max-width: 380px) {
-  .actions a { padding-inline: 2vw; }
-  .actions svg { width: 1em; }
+  .actions { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .3rem; }
+  .actions a { padding-inline: 0; gap: .2rem; font-size: .82rem; }
+  .actions svg { width: 1em; height: 1em; }
+  .section-head { flex-wrap: wrap; gap: .5rem; }
   .tools button svg { display: none; }
   .tools button { min-width: 0; }
   nav { gap: .7rem; }
@@ -213,6 +223,13 @@ footer { border-top: 1px solid var(--line); margin-top: 3.5rem; padding-block: 1
   .gridhead { font-size: .68rem; }
   .matrix { --tag: .9rem; --col: 8.27vw; }
   h2 { font-size: 1.55rem; }
+}
+@media (max-width: 360px) {
+  .authors { display: flex; flex-wrap: wrap; justify-content: center; gap: .2rem .9rem; }
+  .authors p { display: contents; }
+  .actions svg { display: none; }
+  .tools { width: 100%; justify-content: space-between; }
+  .ticks { font-size: 16px; }
 }
 @media print {
   nav, .actions, button#restore, .tools, footer { display: none; }
